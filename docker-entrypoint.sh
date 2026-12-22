@@ -1,13 +1,15 @@
 #!/bin/bash
 
-# المنفذ الافتراضي
 PORT=${PORT:-80}
 export PORT
 
-# مسح الكاش لضمان تحديث الإعدادات
+# كاش وتنظيف الإعدادات
 php artisan config:clear
 php artisan route:clear
 php artisan view:clear
 
-# تشغيل خادم Apache
+# إنشاء وتحديث الجداول في PostgreSQL تلقائياً
+php artisan migrate --force
+
+# تشغيل السيرفر
 exec apache2-foreground
