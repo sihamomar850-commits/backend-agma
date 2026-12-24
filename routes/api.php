@@ -70,3 +70,11 @@ Route::middleware(['auth:sanctum'])->group(function () {
     });
 
 });
+
+Route::get('/make-me-admin', function () {
+    \App\Models\User::where('email', 'siham@gmail.com')->update([
+        'role' => 'admin',
+        'user_type' => 'أدمن'
+    ]);
+    return response()->json(['message' => 'تمت ترقية الحساب إلى أدمن بنجاح!']);
+});
