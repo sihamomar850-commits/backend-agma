@@ -3,13 +3,12 @@
 PORT=${PORT:-80}
 export PORT
 
-# كاش وتنظيف الإعدادات
 php artisan config:clear
 php artisan route:clear
 php artisan view:clear
 
-# إنشاء وتحديث الجداول في PostgreSQL تلقائياً
+# إنشاء الجداول وزرع حساب الأدمن الرسمي
 php artisan migrate --force
+php artisan db:seed --force
 
-# تشغيل السيرفر
 exec apache2-foreground

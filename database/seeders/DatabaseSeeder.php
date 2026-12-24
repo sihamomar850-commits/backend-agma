@@ -2,21 +2,35 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * زرع بيانات الأدمن الرسمي في قاعدة البيانات
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        // 1. إنشاء حساب أدمن رسمي دائم
+        User::updateOrCreate(
+            ['email' => 'admin@agma.com'],
+            [
+                'name'      => 'مدير النظام (Admin)',
+                'password'  => Hash::make('admin123456'),
+                'role'      => 'admin',
+                'user_type' => 'أدمن',
+                'status'    => 'نشط',
+                'phone'     => '0500000000',
+                'city'      => 'الرياض'
+            ]
+        );
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // 2. ترقية حسابكِ الشخصي أيضاً لأدمن رسمي
+        User::where('email', 'siham@gmail.com')->update([
+            'role'      => 'admin',
+            'user_type' => 'أدمن'
+        ]);
     }
 }
